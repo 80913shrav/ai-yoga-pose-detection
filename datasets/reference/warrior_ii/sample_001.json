@@ -1,0 +1,45 @@
+{
+  "pose_id": "virabhadrasana_ii",
+  "display_name": "Warrior II",
+  "source": "synthetic_example_not_a_real_person",
+  "license": "CC0-example-schema-only",
+  "camera_view": "front_with_side_stance",
+  "person_id": "synthetic_01",
+  "quality": {
+    "weight": 0.3,
+    "rating": "unverified",
+    "notes": "Illustrative JSON schema only. Not expert-verified form. Replace with real Pipeline B samples."
+  },
+  "landmarks_image": [],
+  "landmarks_world": null,
+  "features": {
+    "left_knee_angle": 92.0,
+    "right_knee_angle": 174.0,
+    "left_elbow_angle": 171.0,
+    "right_elbow_angle": 169.0,
+    "torso_vertical_dev": 6.0,
+    "wrist_height_symmetry": 0.04,
+    "shoulder_line_horizontal_dev": 5.0,
+    "ankle_to_ankle_over_hip": 3.1
+  },
+  "joint_angles": {
+    "left_knee_angle": 92.0,
+    "right_knee_angle": 174.0,
+    "left_elbow_angle": 171.0,
+    "right_elbow_angle": 169.0
+  },
+  "segment_orientations": {
+    "torso_vertical_dev": 6.0,
+    "shoulder_line_horizontal_dev": 5.0
+  },
+  "normalized_distances": {
+    "ankle_to_ankle_over_hip": 3.1
+  },
+  "symmetry": {
+    "wrist_height_symmetry": 0.04
+  },
+  "confidences": {
+    "left_knee_angle": 0.99,
+    "right_knee_angle": 0.99
+  }
+}

@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local models and artifacts (download separately)
+models/*.task
+models/*.joblib
+models/*.pkl
+models/*.json
+!models/.gitkeep
+!models/README.md
+
+# Datasets — never commit restricted images
+datasets/yoga82/**
+!datasets/yoga82/README.md
+!datasets/yoga82/.gitkeep
+!datasets/yoga82/taxonomy.json
+datasets/reference/**
+!datasets/reference/README.md
+!datasets/reference/.gitkeep
+!datasets/reference/schema.json
+!datasets/reference/**/*.json
+datasets/processed/**
+!datasets/processed/README.md
+!datasets/processed/.gitkeep
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

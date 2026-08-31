@@ -1,0 +1,3135 @@
+{
+  "version": "0.1.0",
+  "maturity": "prototype",
+  "dataset_separation": {
+    "classification": "Dataset A (Yoga-82 or licensed replacement) trains pose identity only.",
+    "form": "Dataset B (reference samples + expert review) defines quality ranges. Yoga-82 is not form ground truth."
+  },
+  "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment.",
+  "poses": {
+    "tadasana": {
+      "display_name": "Mountain",
+      "sanskrit": "Tadasana",
+      "yoga82_labels": [
+        "Tadasana",
+        "Mountain Pose"
+      ],
+      "evaluability": "A",
+      "view_requirements": {
+        "preferred": "front_or_slight_side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 175,
+          "min": 165,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your left knee appears more bent than the standing reference range. Straighten it slightly.",
+            "too_high": "Your left knee appears hyperextended relative to the reference range. Soften the joint slightly."
+          }
+        },
+        "right_knee_angle": {
+          "type": "angle",
+          "measurement": "right_knee_angle",
+          "target": 175,
+          "min": 165,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your right knee appears more bent than the standing reference range. Straighten it slightly.",
+            "too_high": "Your right knee appears hyperextended relative to the reference range. Soften the joint slightly."
+          }
+        },
+        "left_elbow_angle": {
+          "type": "angle",
+          "measurement": "left_elbow_angle",
+          "target": 170,
+          "min": 155,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your left arm appears more bent than the mountain-pose reference. Relax it along the side.",
+            "too_high": "Your left elbow appears locked. Soften it slightly."
+          }
+        },
+        "right_elbow_angle": {
+          "type": "angle",
+          "measurement": "right_elbow_angle",
+          "target": 170,
+          "min": 155,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your right arm appears more bent than the mountain-pose reference. Relax it along the side.",
+            "too_high": "Your right elbow appears locked. Soften it slightly."
+          }
+        },
+        "torso_vertical_dev": {
+          "type": "angle",
+          "measurement": "torso_vertical_dev",
+          "target": 5,
+          "min": 0,
+          "max": 18,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Torso alignment is within the upright reference.",
+            "too_high": "Your torso appears to lean relative to the upright mountain-pose reference. Stack shoulders over hips."
+          }
+        },
+        "ankle_to_ankle_over_hip": {
+          "type": "distance",
+          "measurement": "ankle_to_ankle_over_hip",
+          "target": 0.55,
+          "min": 0.25,
+          "max": 1.1,
+          "weight": 1.0,
+          "unit": "ratio",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your feet appear closer together than the mountain-pose stance reference.",
+            "too_high": "Your feet appear wider than the mountain-pose stance reference."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "Fully evaluable from a front RGB view if ankles and torso are visible.",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "urdhva_hastasana": {
+      "display_name": "Upward Salute",
+      "sanskrit": "Urdhva Hastasana",
+      "yoga82_labels": [
+        "Urdhva Hastasana",
+        "Raised Hands Pose"
+      ],
+      "evaluability": "A",
+      "view_requirements": {
+        "preferred": "front_or_slight_side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_elbow_angle": {
+          "type": "angle",
+          "measurement": "left_elbow_angle",
+          "target": 172,
+          "min": 155,
+          "max": 180,
+          "weight": 1.2,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your left elbow appears more bent than the raised-arms reference. Lengthen the arm.",
+            "too_high": "Your left elbow appears locked. Soften it slightly."
+          }
+        },
+        "right_elbow_angle": {
+          "type": "angle",
+          "measurement": "right_elbow_angle",
+          "target": 172,
+          "min": 155,
+          "max": 180,
+          "weight": 1.2,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your right elbow appears more bent than the raised-arms reference. Lengthen the arm.",
+            "too_high": "Your right elbow appears locked. Soften it slightly."
+          }
+        },
+        "wrist_to_wrist_over_shoulder": {
+          "type": "distance",
+          "measurement": "wrist_to_wrist_over_shoulder",
+          "target": 0.18,
+          "min": 0.0,
+          "max": 0.45,
+          "weight": 1.1,
+          "unit": "ratio",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Palms appear joined relative to the reference.",
+            "too_high": "Your hands appear farther apart than the joined-palms reference. Bring the palms toward each other."
+          }
+        },
+        "left_wrist_to_ear_over_shoulder": {
+          "type": "distance",
+          "measurement": "left_wrist_to_ear_over_shoulder",
+          "target": 0.35,
+          "min": 0.0,
+          "max": 0.85,
+          "weight": 1.0,
+          "unit": "ratio",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Left wrist is close to the ear line.",
+            "too_high": "Your left arm appears away from the ear line relative to the raised-arms reference. Reach up beside the ears."
+          }
+        },
+        "right_wrist_to_ear_over_shoulder": {
+          "type": "distance",
+          "measurement": "right_wrist_to_ear_over_shoulder",
+          "target": 0.35,
+          "min": 0.0,
+          "max": 0.85,
+          "weight": 1.0,
+          "unit": "ratio",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Right wrist is close to the ear line.",
+            "too_high": "Your right arm appears away from the ear line relative to the raised-arms reference. Reach up beside the ears."
+          }
+        },
+        "torso_vertical_dev": {
+          "type": "angle",
+          "measurement": "torso_vertical_dev",
+          "target": 6,
+          "min": 0,
+          "max": 20,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Torso is near vertical.",
+            "too_high": "Your torso appears to lean. Stack the ribs over the pelvis."
+          }
+        },
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 174,
+          "min": 160,
+          "max": 180,
+          "weight": 0.7,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your left knee appears more bent than the standing reference.",
+            "too_high": "Your left knee appears hyperextended relative to the reference."
+          }
+        },
+        "right_knee_angle": {
+          "type": "angle",
+          "measurement": "right_knee_angle",
+          "target": 174,
+          "min": 160,
+          "max": 180,
+          "weight": 0.7,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your right knee appears more bent than the standing reference.",
+            "too_high": "Your right knee appears hyperextended relative to the reference."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "Geometry checks match the SavageShambhu Urdhva Hastasana philosophy (elbows, palms, arm-ear, stance) without a 1-pose program.",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "utkatasana": {
+      "display_name": "Chair",
+      "sanskrit": "Utkatasana",
+      "yoga82_labels": [
+        "Utkatasana",
+        "Chair Pose"
+      ],
+      "evaluability": "A",
+      "view_requirements": {
+        "preferred": "front_or_slight_side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 120,
+          "min": 95,
+          "max": 145,
+          "weight": 1.2,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your left knee appears more deeply bent than the chair-pose reference. Rise slightly.",
+            "too_high": "Your left knee appears straighter than the chair-pose reference. Sit the hips back."
+          }
+        },
+        "right_knee_angle": {
+          "type": "angle",
+          "measurement": "right_knee_angle",
+          "target": 120,
+          "min": 95,
+          "max": 145,
+          "weight": 1.2,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your right knee appears more deeply bent than the chair-pose reference. Rise slightly.",
+            "too_high": "Your right knee appears straighter than the chair-pose reference. Sit the hips back."
+          }
+        },
+        "left_hip_angle": {
+          "type": "angle",
+          "measurement": "left_hip_angle",
+          "target": 115,
+          "min": 90,
+          "max": 145,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Hips appear lower / more flexed than the chair-pose reference.",
+            "too_high": "Hips appear higher than the chair-pose reference. Sit back as if toward a chair."
+          }
+        },
+        "right_hip_angle": {
+          "type": "angle",
+          "measurement": "right_hip_angle",
+          "target": 115,
+          "min": 90,
+          "max": 145,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Hips appear lower / more flexed than the chair-pose reference.",
+            "too_high": "Hips appear higher than the chair-pose reference. Sit back as if toward a chair."
+          }
+        },
+        "left_elbow_angle": {
+          "type": "angle",
+          "measurement": "left_elbow_angle",
+          "target": 165,
+          "min": 145,
+          "max": 180,
+          "weight": 0.8,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your left elbow appears bent. Reach the arms up if that is the intended variation.",
+            "too_high": "Left elbow appears locked."
+          }
+        },
+        "knee_symmetry": {
+          "type": "symmetry",
+          "measurement": "knee_symmetry",
+          "target": 4,
+          "min": 0,
+          "max": 18,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees look even.",
+            "too_high": "Left and right knee angles differ more than the chair-pose symmetry reference."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "vrikshasana": {
+      "display_name": "Tree",
+      "sanskrit": "Vrikshasana",
+      "yoga82_labels": [
+        "Vrikshasana",
+        "Tree Pose"
+      ],
+      "evaluability": "B",
+      "view_requirements": {
+        "preferred": "front_or_slight_side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "standing_knee_angle": {
+          "type": "angle",
+          "measurement": "max:left_knee_angle,right_knee_angle",
+          "target": 174,
+          "min": 160,
+          "max": 180,
+          "weight": 1.2,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The standing knee appears more bent than the tree-pose reference. Lengthen the standing leg.",
+            "too_high": "The standing knee appears hyperextended relative to the reference. Soften it slightly."
+          }
+        },
+        "raised_knee_angle": {
+          "type": "angle",
+          "measurement": "min:left_knee_angle,right_knee_angle",
+          "target": 55,
+          "min": 25,
+          "max": 95,
+          "weight": 1.2,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The raised knee appears more closed than the tree-pose reference.",
+            "too_high": "The raised foot appears lower than the tree-pose reference. Slide the foot higher on the inner standing leg (avoid the knee joint)."
+          }
+        },
+        "torso_vertical_dev": {
+          "type": "angle",
+          "measurement": "torso_vertical_dev",
+          "target": 8,
+          "min": 0,
+          "max": 22,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Torso is near vertical.",
+            "too_high": "Your torso appears to lean. Stack the crown over the pelvis."
+          }
+        },
+        "hip_line_horizontal_dev": {
+          "type": "angle",
+          "measurement": "hip_line_horizontal_dev",
+          "target": 8,
+          "min": 0,
+          "max": 25,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Hips look level.",
+            "too_high": "Your hip line appears more tilted than the tree-pose reference. Level the pelvis."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "Partially evaluable: raised-foot height vs knee is approximated from knee angle. Foot-on-thigh vs calf needs extra cues.",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "virabhadrasana_i": {
+      "display_name": "Warrior I",
+      "sanskrit": "Virabhadrasana I",
+      "yoga82_labels": [
+        "Virabhadrasana I",
+        "Warrior I"
+      ],
+      "evaluability": "B",
+      "view_requirements": {
+        "preferred": "slight_side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "front_knee_angle": {
+          "type": "angle",
+          "measurement": "min:left_knee_angle,right_knee_angle",
+          "target": 92,
+          "min": 78,
+          "max": 115,
+          "weight": 1.4,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your front knee appears more deeply bent than the warrior reference. Rise slightly so the knee tracks over the ankle.",
+            "too_high": "Your front knee appears too straight versus the warrior reference. Bend the front knee toward a right angle."
+          }
+        },
+        "back_knee_angle": {
+          "type": "angle",
+          "measurement": "max:left_knee_angle,right_knee_angle",
+          "target": 172,
+          "min": 155,
+          "max": 180,
+          "weight": 1.2,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your back knee appears more bent than the warrior reference. Strengthen the back leg.",
+            "too_high": "Your back knee appears locked. Micro-bend it slightly."
+          }
+        },
+        "ankle_to_ankle_over_hip": {
+          "type": "distance",
+          "measurement": "ankle_to_ankle_over_hip",
+          "target": 3.2,
+          "min": 1.8,
+          "max": 5.5,
+          "weight": 0.9,
+          "unit": "ratio",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your stance appears shorter than the warrior stance reference. Lengthen the step.",
+            "too_high": "Your stance appears longer than the warrior stance reference. Shorten the step slightly."
+          }
+        },
+        "left_elbow_angle": {
+          "type": "angle",
+          "measurement": "left_elbow_angle",
+          "target": 168,
+          "min": 150,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your left elbow appears bent. Reach the arms upward if that is the intended variation.",
+            "too_high": "Left elbow appears locked."
+          }
+        },
+        "right_elbow_angle": {
+          "type": "angle",
+          "measurement": "right_elbow_angle",
+          "target": 168,
+          "min": 150,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your right elbow appears bent. Reach the arms upward if that is the intended variation.",
+            "too_high": "Right elbow appears locked."
+          }
+        },
+        "torso_vertical_dev": {
+          "type": "angle",
+          "measurement": "torso_vertical_dev",
+          "target": 12,
+          "min": 0,
+          "max": 28,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Torso is relatively upright.",
+            "too_high": "Your torso appears to lean more than the Warrior I reference. Lift the chest."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "Hip square-ness is hard from one RGB camera (evaluability B).",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "virabhadrasana_ii": {
+      "display_name": "Warrior II",
+      "sanskrit": "Virabhadrasana II",
+      "yoga82_labels": [
+        "Virabhadrasana II",
+        "Warrior II"
+      ],
+      "evaluability": "A",
+      "view_requirements": {
+        "preferred": "front_with_side_stance",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "front_knee_angle": {
+          "type": "angle",
+          "measurement": "min:left_knee_angle,right_knee_angle",
+          "target": 92,
+          "min": 78,
+          "max": 115,
+          "weight": 1.4,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your front knee appears more deeply bent than the warrior reference. Rise slightly so the knee tracks over the ankle.",
+            "too_high": "Your front knee appears too straight versus the warrior reference. Bend the front knee toward a right angle."
+          }
+        },
+        "back_knee_angle": {
+          "type": "angle",
+          "measurement": "max:left_knee_angle,right_knee_angle",
+          "target": 172,
+          "min": 155,
+          "max": 180,
+          "weight": 1.2,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your back knee appears more bent than the warrior reference. Strengthen the back leg.",
+            "too_high": "Your back knee appears locked. Micro-bend it slightly."
+          }
+        },
+        "ankle_to_ankle_over_hip": {
+          "type": "distance",
+          "measurement": "ankle_to_ankle_over_hip",
+          "target": 3.2,
+          "min": 1.8,
+          "max": 5.5,
+          "weight": 0.9,
+          "unit": "ratio",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your stance appears shorter than the warrior stance reference. Lengthen the step.",
+            "too_high": "Your stance appears longer than the warrior stance reference. Shorten the step slightly."
+          }
+        },
+        "left_elbow_angle": {
+          "type": "angle",
+          "measurement": "left_elbow_angle",
+          "target": 170,
+          "min": 155,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your left arm appears more bent than the Warrior II reference. Lengthen through the elbow.",
+            "too_high": "Left elbow appears locked. Soften it slightly."
+          }
+        },
+        "right_elbow_angle": {
+          "type": "angle",
+          "measurement": "right_elbow_angle",
+          "target": 170,
+          "min": 155,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your right arm appears more bent than the Warrior II reference. Lengthen through the elbow.",
+            "too_high": "Right elbow appears locked. Soften it slightly."
+          }
+        },
+        "wrist_height_symmetry": {
+          "type": "alignment",
+          "measurement": "wrist_height_symmetry",
+          "target": 0.05,
+          "min": 0.0,
+          "max": 0.35,
+          "weight": 1.0,
+          "unit": "ratio",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Arms look level.",
+            "too_high": "Your arms appear at different heights versus the Warrior II reference. Lift the lower arm toward shoulder height."
+          }
+        },
+        "torso_vertical_dev": {
+          "type": "angle",
+          "measurement": "torso_vertical_dev",
+          "target": 8,
+          "min": 0,
+          "max": 22,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Torso is upright.",
+            "too_high": "Your torso appears to lean. Stack the ribs over the pelvis and gaze over the front hand."
+          }
+        },
+        "shoulder_line_horizontal_dev": {
+          "type": "angle",
+          "measurement": "shoulder_line_horizontal_dev",
+          "target": 8,
+          "min": 0,
+          "max": 25,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Shoulders look level.",
+            "too_high": "Your shoulder line appears tilted versus the Warrior II reference."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "Front vs back knee inferred as more-bent vs more-straight. Front-knee valgus is only weakly observable in 2D.",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "virabhadrasana_iii": {
+      "display_name": "Warrior III",
+      "sanskrit": "Virabhadrasana III",
+      "yoga82_labels": [
+        "Virabhadrasana III",
+        "Warrior III"
+      ],
+      "evaluability": "C",
+      "view_requirements": {
+        "preferred": "side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "standing_knee_angle": {
+          "type": "angle",
+          "measurement": "max:left_knee_angle,right_knee_angle",
+          "target": 172,
+          "min": 155,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The standing knee appears more bent than the Warrior III reference.",
+            "too_high": "Standing knee appears locked."
+          }
+        },
+        "lifted_hip_angle": {
+          "type": "angle",
+          "measurement": "min:left_hip_angle,right_hip_angle",
+          "target": 175,
+          "min": 150,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The lifted leg/hip appears lower than the T-shape reference. Lift the back leg toward hip height.",
+            "too_high": "Lifted hip appears beyond the reference (over-arching)."
+          }
+        },
+        "torso_vertical_dev": {
+          "type": "angle",
+          "measurement": "torso_vertical_dev",
+          "target": 70,
+          "min": 45,
+          "max": 90,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The torso appears more upright than a horizontal Warrior III reference. Hinge forward from the hip.",
+            "too_high": "The torso appears lower than the horizontal Warrior III reference."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "Requires a side viewpoint for honest evaluation (status C).",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "trikonasana": {
+      "display_name": "Triangle",
+      "sanskrit": "Trikonasana",
+      "yoga82_labels": [
+        "Utthita Trikonasana",
+        "Triangle Pose"
+      ],
+      "evaluability": "B",
+      "view_requirements": {
+        "preferred": "front_with_side_stance",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "front_knee_angle": {
+          "type": "angle",
+          "measurement": "min:left_knee_angle,right_knee_angle",
+          "target": 170,
+          "min": 155,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The front knee appears more bent than the triangle reference. Lengthen the front leg.",
+            "too_high": "Front knee appears locked."
+          }
+        },
+        "back_knee_angle": {
+          "type": "angle",
+          "measurement": "max:left_knee_angle,right_knee_angle",
+          "target": 172,
+          "min": 155,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The back knee appears more bent than the triangle reference.",
+            "too_high": "Back knee appears locked."
+          }
+        },
+        "torso_vertical_dev": {
+          "type": "angle",
+          "measurement": "torso_vertical_dev",
+          "target": 55,
+          "min": 30,
+          "max": 80,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The torso appears more upright than the triangle side-bend reference.",
+            "too_high": "The torso appears more collapsed toward the floor than the triangle reference."
+          }
+        },
+        "ankle_to_ankle_over_hip": {
+          "type": "distance",
+          "measurement": "ankle_to_ankle_over_hip",
+          "target": 3.4,
+          "min": 2.0,
+          "max": 5.5,
+          "weight": 1.0,
+          "unit": "ratio",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Stance appears shorter than the triangle reference.",
+            "too_high": "Stance appears longer than the triangle reference."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "parsvakonasana": {
+      "display_name": "Extended Side Angle",
+      "sanskrit": "Utthita Parsvakonasana",
+      "yoga82_labels": [
+        "Utthita Parsvakonasana",
+        "Extended Side Angle Pose"
+      ],
+      "evaluability": "B",
+      "view_requirements": {
+        "preferred": "front_or_slight_side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "front_knee_angle": {
+          "type": "angle",
+          "measurement": "min:left_knee_angle,right_knee_angle",
+          "target": 92,
+          "min": 78,
+          "max": 115,
+          "weight": 1.4,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your front knee appears more deeply bent than the warrior reference. Rise slightly so the knee tracks over the ankle.",
+            "too_high": "Your front knee appears too straight versus the warrior reference. Bend the front knee toward a right angle."
+          }
+        },
+        "back_knee_angle": {
+          "type": "angle",
+          "measurement": "max:left_knee_angle,right_knee_angle",
+          "target": 172,
+          "min": 155,
+          "max": 180,
+          "weight": 1.2,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your back knee appears more bent than the warrior reference. Strengthen the back leg.",
+            "too_high": "Your back knee appears locked. Micro-bend it slightly."
+          }
+        },
+        "ankle_to_ankle_over_hip": {
+          "type": "distance",
+          "measurement": "ankle_to_ankle_over_hip",
+          "target": 3.2,
+          "min": 1.8,
+          "max": 5.5,
+          "weight": 0.9,
+          "unit": "ratio",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Your stance appears shorter than the warrior stance reference. Lengthen the step.",
+            "too_high": "Your stance appears longer than the warrior stance reference. Shorten the step slightly."
+          }
+        },
+        "torso_vertical_dev": {
+          "type": "angle",
+          "measurement": "torso_vertical_dev",
+          "target": 50,
+          "min": 28,
+          "max": 75,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The torso appears more upright than the side-angle reference. Lengthen over the front thigh.",
+            "too_high": "The torso appears more collapsed than the side-angle reference."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "ardha_chandrasana": {
+      "display_name": "Half Moon",
+      "sanskrit": "Ardha Chandrasana",
+      "yoga82_labels": [
+        "Ardha Chandrasana",
+        "Half Moon Pose"
+      ],
+      "evaluability": "C",
+      "view_requirements": {
+        "preferred": "side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "standing_knee_angle": {
+          "type": "angle",
+          "measurement": "max:left_knee_angle,right_knee_angle",
+          "target": 170,
+          "min": 150,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Standing knee appears more bent than the half-moon reference.",
+            "too_high": "Standing knee appears locked."
+          }
+        },
+        "lifted_knee_angle": {
+          "type": "angle",
+          "measurement": "min:left_knee_angle,right_knee_angle",
+          "target": 168,
+          "min": 145,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The lifted knee appears more bent than the half-moon reference. Lengthen the lifted leg.",
+            "too_high": "Lifted knee appears locked."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "Balance + open-hip rotation is poorly observed from a single front camera (C).",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "garudasana": {
+      "display_name": "Eagle",
+      "sanskrit": "Garudasana",
+      "yoga82_labels": [
+        "Garudasana",
+        "Eagle Pose"
+      ],
+      "evaluability": "C",
+      "view_requirements": {
+        "preferred": "front_or_slight_side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "min_knee_angle": {
+          "type": "angle",
+          "measurement": "min:left_knee_angle,right_knee_angle",
+          "target": 115,
+          "min": 85,
+          "max": 145,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The wrap/sit appears deeper than the eagle reference.",
+            "too_high": "The knees appear straighter than the eagle sit reference. Sit the hips slightly."
+          }
+        },
+        "elbow_wrap": {
+          "type": "angle",
+          "measurement": "min:left_elbow_angle,right_elbow_angle",
+          "target": 70,
+          "min": 35,
+          "max": 120,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Elbows appear more tightly wrapped than the reference.",
+            "too_high": "Arms appear less wrapped than the eagle-arm reference."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "Limb wrapping is often self-occluded (C).",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "natarajasana": {
+      "display_name": "Dancer",
+      "sanskrit": "Natarajasana",
+      "yoga82_labels": [
+        "Natarajasana",
+        "Lord of the Dance Pose"
+      ],
+      "evaluability": "C",
+      "view_requirements": {
+        "preferred": "side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "standing_knee_angle": {
+          "type": "angle",
+          "measurement": "max:left_knee_angle,right_knee_angle",
+          "target": 170,
+          "min": 150,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Standing knee appears more bent than the dancer reference.",
+            "too_high": "Standing knee appears locked."
+          }
+        },
+        "torso_vertical_dev": {
+          "type": "angle",
+          "measurement": "torso_vertical_dev",
+          "target": 25,
+          "min": 8,
+          "max": 50,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Torso is relatively upright.",
+            "too_high": "The torso appears to drop more than the dancer reference."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "uttanasana": {
+      "display_name": "Standing Forward Fold",
+      "sanskrit": "Uttanasana",
+      "yoga82_labels": [
+        "Uttanasana",
+        "Standing Forward Bend"
+      ],
+      "evaluability": "B",
+      "view_requirements": {
+        "preferred": "side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_hip_angle": {
+          "type": "angle",
+          "measurement": "left_hip_angle",
+          "target": 45,
+          "min": 15,
+          "max": 90,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The fold appears deeper than the standing-fold reference.",
+            "too_high": "The fold appears shallower than the standing-fold reference. Hinge more from the hips."
+          }
+        },
+        "right_hip_angle": {
+          "type": "angle",
+          "measurement": "right_hip_angle",
+          "target": 45,
+          "min": 15,
+          "max": 90,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The fold appears deeper than the standing-fold reference.",
+            "too_high": "The fold appears shallower than the standing-fold reference. Hinge more from the hips."
+          }
+        },
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 168,
+          "min": 140,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more bent than the (straight-leg) fold reference. Micro-bend is acceptable; this is a geometry check only.",
+            "too_high": "Knees appear locked."
+          }
+        },
+        "right_knee_angle": {
+          "type": "angle",
+          "measurement": "right_knee_angle",
+          "target": 168,
+          "min": 140,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more bent than the (straight-leg) fold reference.",
+            "too_high": "Knees appear locked."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "paschimottanasana": {
+      "display_name": "Seated Forward Fold",
+      "sanskrit": "Paschimottanasana",
+      "yoga82_labels": [
+        "Paschimottanasana",
+        "Seated Forward Bend"
+      ],
+      "evaluability": "B",
+      "view_requirements": {
+        "preferred": "side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 168,
+          "min": 145,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more bent than the seated-fold reference.",
+            "too_high": "Knees appear locked."
+          }
+        },
+        "right_knee_angle": {
+          "type": "angle",
+          "measurement": "right_knee_angle",
+          "target": 168,
+          "min": 145,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more bent than the seated-fold reference.",
+            "too_high": "Knees appear locked."
+          }
+        },
+        "left_hip_angle": {
+          "type": "angle",
+          "measurement": "left_hip_angle",
+          "target": 55,
+          "min": 20,
+          "max": 100,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The fold appears deeper than the seated-fold reference.",
+            "too_high": "The torso appears more upright than the seated-fold reference."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "vajrasana": {
+      "display_name": "Thunderbolt",
+      "sanskrit": "Vajrasana",
+      "yoga82_labels": [
+        "Vajrasana"
+      ],
+      "evaluability": "B",
+      "view_requirements": {
+        "preferred": "front_or_slight_side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 30,
+          "min": 5,
+          "max": 60,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more closed than the kneeling reference.",
+            "too_high": "You do not appear fully seated on the heels versus the vajrasana reference."
+          }
+        },
+        "right_knee_angle": {
+          "type": "angle",
+          "measurement": "right_knee_angle",
+          "target": 30,
+          "min": 5,
+          "max": 60,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more closed than the kneeling reference.",
+            "too_high": "You do not appear fully seated on the heels versus the vajrasana reference."
+          }
+        },
+        "torso_vertical_dev": {
+          "type": "angle",
+          "measurement": "torso_vertical_dev",
+          "target": 8,
+          "min": 0,
+          "max": 22,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Torso is upright.",
+            "too_high": "Torso appears to lean versus the kneeling-upright reference."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "balasana": {
+      "display_name": "Child's Pose",
+      "sanskrit": "Balasana",
+      "yoga82_labels": [
+        "Balasana",
+        "Child Pose"
+      ],
+      "evaluability": "B",
+      "view_requirements": {
+        "preferred": "side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 25,
+          "min": 5,
+          "max": 55,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more closed than child's-pose reference.",
+            "too_high": "Knees appear more open than child's-pose folding reference."
+          }
+        },
+        "right_knee_angle": {
+          "type": "angle",
+          "measurement": "right_knee_angle",
+          "target": 25,
+          "min": 5,
+          "max": 55,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more closed than child's-pose reference.",
+            "too_high": "Knees appear more open than child's-pose folding reference."
+          }
+        },
+        "left_hip_angle": {
+          "type": "angle",
+          "measurement": "left_hip_angle",
+          "target": 40,
+          "min": 10,
+          "max": 80,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The fold appears deeper than child's pose reference.",
+            "too_high": "The torso appears more lifted than child's pose reference. Rest the torso toward the thighs."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "sukhasana": {
+      "display_name": "Easy Seat",
+      "sanskrit": "Sukhasana",
+      "yoga82_labels": [
+        "Sukhasana"
+      ],
+      "evaluability": "B",
+      "view_requirements": {
+        "preferred": "front_or_slight_side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 70,
+          "min": 30,
+          "max": 120,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more closed than an easy-seat reference.",
+            "too_high": "Knees appear higher / more open than a crossed easy-seat reference."
+          }
+        },
+        "right_knee_angle": {
+          "type": "angle",
+          "measurement": "right_knee_angle",
+          "target": 70,
+          "min": 30,
+          "max": 120,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more closed than an easy-seat reference.",
+            "too_high": "Knees appear higher / more open than a crossed easy-seat reference."
+          }
+        },
+        "torso_vertical_dev": {
+          "type": "angle",
+          "measurement": "torso_vertical_dev",
+          "target": 10,
+          "min": 0,
+          "max": 25,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Torso is upright.",
+            "too_high": "Torso appears to round or lean versus the easy-seat reference."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "Cross-legged laterality is weakly observed in 2D.",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "padmasana": {
+      "display_name": "Lotus",
+      "sanskrit": "Padmasana",
+      "yoga82_labels": [
+        "Padmasana",
+        "Lotus Pose"
+      ],
+      "evaluability": "D",
+      "view_requirements": {
+        "preferred": "front_or_slight_side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 25,
+          "min": 5,
+          "max": 55,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knee appears more closed than a lotus-like reference.",
+            "too_high": "This does not match a deep lotus knee angle; lotus is not reliably graded from one RGB camera."
+          }
+        },
+        "right_knee_angle": {
+          "type": "angle",
+          "measurement": "right_knee_angle",
+          "target": 25,
+          "min": 5,
+          "max": 55,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knee appears more closed than a lotus-like reference.",
+            "too_high": "This does not match a deep lotus knee angle."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "Not reliably evaluable from a single RGB camera (ankle bind / rotation). Status D \u2014 do not claim accurate form scores.",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "bhujangasana": {
+      "display_name": "Cobra",
+      "sanskrit": "Bhujangasana",
+      "yoga82_labels": [
+        "Bhujangasana",
+        "Cobra Pose"
+      ],
+      "evaluability": "B",
+      "view_requirements": {
+        "preferred": "side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_elbow_angle": {
+          "type": "angle",
+          "measurement": "left_elbow_angle",
+          "target": 135,
+          "min": 100,
+          "max": 170,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Elbows appear more bent than the cobra reference. The chest may be too low, or arms too close.",
+            "too_high": "Elbows appear straighter than a typical cobra (this may look like upward-facing dog)."
+          }
+        },
+        "right_elbow_angle": {
+          "type": "angle",
+          "measurement": "right_elbow_angle",
+          "target": 135,
+          "min": 100,
+          "max": 170,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Elbows appear more bent than the cobra reference.",
+            "too_high": "Elbows appear straighter than a typical cobra."
+          }
+        },
+        "left_hip_angle": {
+          "type": "angle",
+          "measurement": "left_hip_angle",
+          "target": 155,
+          "min": 125,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Hips appear more flexed / lifted than the cobra (pelvis-down) reference.",
+            "too_high": "Hips appear extended beyond the cobra reference."
+          }
+        },
+        "torso_vertical_dev": {
+          "type": "angle",
+          "measurement": "torso_vertical_dev",
+          "target": 45,
+          "min": 20,
+          "max": 75,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Chest appears lower than the cobra lift reference.",
+            "too_high": "Chest appears more vertical than the cobra reference (possible over-push)."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "ustrasana": {
+      "display_name": "Camel",
+      "sanskrit": "Ustrasana",
+      "yoga82_labels": [
+        "Ustrasana",
+        "Camel Pose"
+      ],
+      "evaluability": "C",
+      "view_requirements": {
+        "preferred": "side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 90,
+          "min": 70,
+          "max": 115,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Shin/thigh angle appears more closed than kneeling camel.",
+            "too_high": "You may not be in a kneeling camel stance."
+          }
+        },
+        "torso_vertical_dev": {
+          "type": "angle",
+          "measurement": "torso_vertical_dev",
+          "target": 35,
+          "min": 10,
+          "max": 70,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The backbend appears shallower than the camel reference.",
+            "too_high": "The backbend appears deeper than the seeded camel reference."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "dhanurasana": {
+      "display_name": "Bow",
+      "sanskrit": "Dhanurasana",
+      "yoga82_labels": [
+        "Dhanurasana",
+        "Bow Pose"
+      ],
+      "evaluability": "C",
+      "view_requirements": {
+        "preferred": "side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 70,
+          "min": 35,
+          "max": 110,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more closed than the bow reference.",
+            "too_high": "Knees appear more open; the feet may not be reaching the hands."
+          }
+        },
+        "left_hip_angle": {
+          "type": "angle",
+          "measurement": "left_hip_angle",
+          "target": 150,
+          "min": 120,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Hips appear more flexed than a lifted bow.",
+            "too_high": "Hips appear very extended."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "Hand-to-ankle contact is not a landmark event (C).",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "setu_bandhasana": {
+      "display_name": "Bridge",
+      "sanskrit": "Setu Bandhasana",
+      "yoga82_labels": [
+        "Setu Bandha Sarvangasana",
+        "Bridge Pose"
+      ],
+      "evaluability": "B",
+      "view_requirements": {
+        "preferred": "side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 90,
+          "min": 70,
+          "max": 115,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more closed than the bridge reference.",
+            "too_high": "Knees appear more open; feet may be too far from the hips."
+          }
+        },
+        "right_knee_angle": {
+          "type": "angle",
+          "measurement": "right_knee_angle",
+          "target": 90,
+          "min": 70,
+          "max": 115,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more closed than the bridge reference.",
+            "too_high": "Knees appear more open; feet may be too far from the hips."
+          }
+        },
+        "left_hip_angle": {
+          "type": "angle",
+          "measurement": "left_hip_angle",
+          "target": 165,
+          "min": 140,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Hips appear lower than the bridge lift reference. Press the feet to lift the pelvis.",
+            "too_high": "Hips appear beyond the bridge reference."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "urdhva_mukha_svanasana": {
+      "display_name": "Upward-Facing Dog",
+      "sanskrit": "Urdhva Mukha Svanasana",
+      "yoga82_labels": [
+        "Urdhva Mukha Svanasana",
+        "Upward Facing Dog Pose"
+      ],
+      "evaluability": "B",
+      "view_requirements": {
+        "preferred": "side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_elbow_angle": {
+          "type": "angle",
+          "measurement": "left_elbow_angle",
+          "target": 170,
+          "min": 150,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Arms appear more bent than upward-dog (this may look like cobra).",
+            "too_high": "Elbows appear locked."
+          }
+        },
+        "right_elbow_angle": {
+          "type": "angle",
+          "measurement": "right_elbow_angle",
+          "target": 170,
+          "min": 150,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Arms appear more bent than upward-dog.",
+            "too_high": "Elbows appear locked."
+          }
+        },
+        "left_hip_angle": {
+          "type": "angle",
+          "measurement": "left_hip_angle",
+          "target": 165,
+          "min": 140,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Hips appear lower / more flexed than the upward-dog reference.",
+            "too_high": "Hips appear very extended."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "adho_mukha_svanasana": {
+      "display_name": "Downward-Facing Dog",
+      "sanskrit": "Adho Mukha Svanasana",
+      "yoga82_labels": [
+        "Adho Mukha Svanasana",
+        "Downward Facing Dog Pose"
+      ],
+      "evaluability": "B",
+      "view_requirements": {
+        "preferred": "side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 168,
+          "min": 140,
+          "max": 180,
+          "weight": 1.1,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more bent than the downward-dog reference. Pedal the heels and lengthen the legs if that is the intended variation.",
+            "too_high": "Knees appear locked."
+          }
+        },
+        "right_knee_angle": {
+          "type": "angle",
+          "measurement": "right_knee_angle",
+          "target": 168,
+          "min": 140,
+          "max": 180,
+          "weight": 1.1,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more bent than the downward-dog reference.",
+            "too_high": "Knees appear locked."
+          }
+        },
+        "left_hip_angle": {
+          "type": "angle",
+          "measurement": "left_hip_angle",
+          "target": 70,
+          "min": 40,
+          "max": 110,
+          "weight": 1.2,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Hips appear more piked than the downward-dog reference.",
+            "too_high": "Hips appear lower than the downward-dog inverted-V reference. Lift the pelvis."
+          }
+        },
+        "right_hip_angle": {
+          "type": "angle",
+          "measurement": "right_hip_angle",
+          "target": 70,
+          "min": 40,
+          "max": 110,
+          "weight": 1.2,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Hips appear more piked than the downward-dog reference.",
+            "too_high": "Hips appear lower than the downward-dog inverted-V reference. Lift the pelvis."
+          }
+        },
+        "left_elbow_angle": {
+          "type": "angle",
+          "measurement": "left_elbow_angle",
+          "target": 168,
+          "min": 150,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Arms appear more bent than the downward-dog reference. Press the floor away.",
+            "too_high": "Elbows appear locked."
+          }
+        },
+        "right_elbow_angle": {
+          "type": "angle",
+          "measurement": "right_elbow_angle",
+          "target": 168,
+          "min": 150,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Arms appear more bent than the downward-dog reference.",
+            "too_high": "Elbows appear locked."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "phalakasana": {
+      "display_name": "Plank",
+      "sanskrit": "Phalakasana",
+      "yoga82_labels": [
+        "Kumbhakasana",
+        "Plank Pose",
+        "Phalakasana"
+      ],
+      "evaluability": "A",
+      "view_requirements": {
+        "preferred": "side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_elbow_angle": {
+          "type": "angle",
+          "measurement": "left_elbow_angle",
+          "target": 168,
+          "min": 150,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Arms appear more bent than a straight-arm plank reference.",
+            "too_high": "Elbows appear locked."
+          }
+        },
+        "right_elbow_angle": {
+          "type": "angle",
+          "measurement": "right_elbow_angle",
+          "target": 168,
+          "min": 150,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Arms appear more bent than a straight-arm plank reference.",
+            "too_high": "Elbows appear locked."
+          }
+        },
+        "left_hip_angle": {
+          "type": "angle",
+          "measurement": "left_hip_angle",
+          "target": 168,
+          "min": 145,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Hips appear piked versus the plank line. Lower the pelvis toward a long line.",
+            "too_high": "Hips appear sagging / over-extended versus the plank line. Lift the pelvis slightly."
+          }
+        },
+        "right_hip_angle": {
+          "type": "angle",
+          "measurement": "right_hip_angle",
+          "target": 168,
+          "min": 145,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Hips appear piked versus the plank line.",
+            "too_high": "Hips appear sagging versus the plank line."
+          }
+        },
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 170,
+          "min": 150,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more bent than the plank reference.",
+            "too_high": "Knees appear locked."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "vasisthasana": {
+      "display_name": "Side Plank",
+      "sanskrit": "Vasisthasana",
+      "yoga82_labels": [
+        "Vasisthasana",
+        "Side Plank Pose"
+      ],
+      "evaluability": "C",
+      "view_requirements": {
+        "preferred": "front_or_side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "support_elbow_angle": {
+          "type": "angle",
+          "measurement": "max:left_elbow_angle,right_elbow_angle",
+          "target": 168,
+          "min": 145,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The supporting arm appears more bent than the side-plank reference.",
+            "too_high": "Supporting elbow appears locked."
+          }
+        },
+        "hip_line_horizontal_dev": {
+          "type": "angle",
+          "measurement": "hip_line_horizontal_dev",
+          "target": 70,
+          "min": 40,
+          "max": 90,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The body may not be stacked on the side (hips look too level for a side plank).",
+            "too_high": "Hip line is strongly non-horizontal, consistent with a side orientation."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "Support-arm laterality from 2D is ambiguous (C).",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    },
+    "navasana": {
+      "display_name": "Boat",
+      "sanskrit": "Navasana",
+      "yoga82_labels": [
+        "Paripurna Navasana",
+        "Boat Pose"
+      ],
+      "evaluability": "B",
+      "view_requirements": {
+        "preferred": "side",
+        "turn_prompt": "Turn slightly so both sides of the body are visible to the camera."
+      },
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "parameters": {
+        "left_knee_angle": {
+          "type": "angle",
+          "measurement": "left_knee_angle",
+          "target": 160,
+          "min": 90,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more bent than a straight-leg boat reference (bent-knee boat is a valid variation).",
+            "too_high": "Knees appear locked."
+          }
+        },
+        "right_knee_angle": {
+          "type": "angle",
+          "measurement": "right_knee_angle",
+          "target": 160,
+          "min": 90,
+          "max": 180,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Knees appear more bent than a straight-leg boat reference.",
+            "too_high": "Knees appear locked."
+          }
+        },
+        "left_hip_angle": {
+          "type": "angle",
+          "measurement": "left_hip_angle",
+          "target": 90,
+          "min": 60,
+          "max": 125,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "The V appears tighter than the boat reference.",
+            "too_high": "The torso-leg angle appears more open than the boat reference. Lift the chest and legs toward a V."
+          }
+        },
+        "torso_vertical_dev": {
+          "type": "angle",
+          "measurement": "torso_vertical_dev",
+          "target": 40,
+          "min": 18,
+          "max": 70,
+          "weight": 1.0,
+          "unit": "deg",
+          "required_landmarks": [],
+          "confidence_threshold": 0.5,
+          "source": "expert_seeded",
+          "expert_adjusted": true,
+          "auto_generated": null,
+          "severity": {
+            "mild_frac": 0.15,
+            "moderate_frac": 0.4
+          },
+          "correction": {
+            "too_low": "Torso appears more upright than a balanced boat.",
+            "too_high": "Torso appears more reclined than the boat reference. Lift the chest."
+          }
+        }
+      },
+      "hold_time": 2.0,
+      "classification_threshold": 0.62,
+      "notes": "",
+      "symmetry_requirements": {},
+      "maturity": "prototype",
+      "disclaimer": "Computer-vision observation of geometry relative to a reference range. Not medical advice, diagnosis, or treatment."
+    }
+  }
+}

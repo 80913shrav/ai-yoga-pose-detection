@@ -1,0 +1,7 @@
+{
+  "version": "0.1.0",
+  "generated_date": null,
+  "maturity": "prototype",
+  "usage": "Populate via python training/generate_reference_parameters.py after Pipeline B samples exist. Expert-seeded min/max in pose_config.json remain authoritative until expert_adjusted is set false.",
+  "poses": {}
+}

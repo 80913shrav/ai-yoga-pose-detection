@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yoga-ai"
+version = "0.1.0"
+description = "Real-time yoga pose identification, geometric form evaluation, and correction"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"  # MediaPipe Pose Landmarker wheels: prefer 3.11
+license = { text = "MIT" }
+authors = [{ name = "yoga-ai contributors" }]
+dependencies = [
+  "numpy>=1.24,<2.3",
+  "opencv-python>=4.8",
+  "mediapipe>=0.10.14",
+  "scikit-learn>=1.3",
+  "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+train = [
+  "pandas>=2.0",
+  "scipy>=1.11",
+  "matplotlib>=3.7",
+  "xgboost>=2.0",
+  "lightgbm>=4.0",
+  "tqdm>=4.66",
+]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+yoga-ai = "yoga_ai.main:main"
+
+[tool.setuptools.packages.find]
+include = ["yoga_ai*"]
+
+[tool.setuptools.package-data]
+yoga_ai = ["poses/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

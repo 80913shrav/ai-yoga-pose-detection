@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Yoga form reference sample",
+  "type": "object",
+  "required": ["pose_id", "landmarks_image", "features", "quality"],
+  "properties": {
+    "pose_id": { "type": "string" },
+    "display_name": { "type": "string" },
+    "source": { "type": "string" },
+    "license": { "type": "string" },
+    "camera_view": { "type": "string" },
+    "person_id": { "type": ["string", "null"] },
+    "quality": {
+      "type": "object",
+      "required": ["weight", "rating"],
+      "properties": {
+        "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rating": { "enum": ["expert_verified", "high_quality_public", "unverified"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "landmarks_image": { "type": "array" },
+    "landmarks_world": { "type": ["array", "null"] },
+    "features": { "type": "object" },
+    "joint_angles": { "type": "object" },
+    "segment_orientations": { "type": "object" },
+    "normalized_distances": { "type": "object" },
+    "symmetry": { "type": "object" }
+  }
+}
